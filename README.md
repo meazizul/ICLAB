@@ -297,7 +297,7 @@ So adding a paper, a video, or a news line on `index.html` updates every profile
 
   If a name is written differently in papers (a middle name, an old spelling), add it to `aliases`, for example `aliases: ['Nicholas Michael Russo']`.
 
-- **Projects.** Each project lists its paper ids (`pub-...` without `pub-`). Everyone who authored one of those papers gets the project on their profile. Copy an entry and change the title, years, one-line summary, papers, link, and a 640 × 400 px image in `img/projects/`.
+- **Projects.** Each project lists its paper ids (`pub-...` without `pub-`). Everyone who authored one of those papers gets the project on their profile. A project with no paper yet can name its members instead: `people: ['azizul-haque', 'jonggi-hong']` with `papers: []`. Copy an entry and change the title, years, one-line summary, papers, link, and a 640 × 400 px image in `img/projects/`.
 
 - **Talks.** Newest first. `people` lists who presented, `type` is `Talk` or `Poster`, and `links` can have `paper`, `slides`, `video`, and `photos` (for example `gallery/dis2026/`).
 

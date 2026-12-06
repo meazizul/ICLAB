@@ -11,7 +11,8 @@
    This file adds what index.html does not have:
      people   -> optional bio and extra spellings of a name, keyed by the person's id
                  (the id is the photo file name without .jpg, e.g. img/team/azizul-haque.jpg -> "azizul-haque")
-     projects -> research projects; members are everyone who authored one of the project's papers
+     projects -> research projects; members are everyone who authored one of the project's papers,
+                 plus anyone listed in the project's optional "people" (for projects with no paper yet)
      talks    -> talks and poster presentations, with who presented them
    ===================================================================================== */
 window.ICL_DATA = {
@@ -23,14 +24,18 @@ window.ICL_DATA = {
 		},
 		'azizul-haque': {
 			aliases: ['Azizul Hoque'],
-			bio: 'I’m an M.Eng. candidate in Applied Artificial Intelligence at Stevens Institute of Technology and a Research Assistant in the Interactive Computing Lab. My research asks how AI can give blind and low-vision people access to information that is usually only visual, and I take that question from study design all the way to a system people can use. My main project, ASPIRE, sits quietly in a live talk: it detects each slide change, speaks a short description at a natural pause, and catches the listener back up to live by trimming long silences and filler words. My work on delay-buffered editing received a Best Paper Honorable Mention at ACM DIS 2026, and ASPIRE was presented at ACM ASSETS 2026.'
+			bio: 'I’m an M.Eng. candidate in Applied Artificial Intelligence at Stevens Institute of Technology and a Research Assistant in the Interactive Computing Lab. My research asks how AI can give blind and low-vision people access to information that is usually only visual, and I take that question from study design all the way to a system people can use. My main project, ASPIRE, sits quietly in a live talk: it detects each slide change, speaks a short description at a natural pause, and catches the listener back up to live by trimming long silences and filler words. My work on delay-buffered editing received a Best Paper Honorable Mention at ACM DIS 2026, and ASPIRE was presented at ACM ASSETS 2026. I also built CrossingTime, a free app that lets blind and low-vision students practice feeling their crossing time away from the street, before they judge real traffic at an uncontrolled crossing. It grew from an idea by orientation and mobility specialist Cynthia Lashinsky, is now on the App Store and at crossingtime.app, and was presented at SOMA/SWOMA 2026 in New Orleans.'
 		},
 		'nicholas-russo': { aliases: ['Nicholas Michael Russo'] }
 	},
 
 	/* papers: the ids of the publications (the id="pub-..." on each row in index.html, without "pub-").
-	   image: a card image in img/projects/ (640 x 400 px). link: where the card goes (usually the main paper). */
+	   image: a card image in img/projects/ (640 x 400 px). link: where the card goes (usually the main paper).
+	   people: optional ids of members to show the project for, when it has no paper yet. */
 	projects: [
+		{ id: 'crossingtime', title: 'CrossingTime: Feeling Time at Street Crossings', years: '2026 – Present', image: 'img/projects/crossingtime.jpg',
+		  summary: 'A free, accessible app that lets blind and low-vision travelers practice feeling their crossing time for uncontrolled street crossings, built with orientation and mobility specialists.',
+		  people: ['azizul-haque', 'jonggi-hong'], papers: [], link: 'https://crossingtime.app/' },
 		{ id: 'om-knowledge-graph', title: 'Knowledge Graph for Orientation & Mobility Instruction', years: '2026 – Present', image: 'img/projects/om-knowledge-graph.jpg',
 		  summary: 'A knowledge graph of how orientation and mobility specialists guide blind and low-vision travelers, with the University of Minnesota.',
 		  papers: ['aranas2026guidance'], link: 'https://doi.org/10.1145/3849741.3856142' },
@@ -87,6 +92,10 @@ window.ICL_DATA = {
 	/* Newest first. people: ids of who presented. image: any picture (a gallery thumbnail works well).
 	   type: 'Talk' or 'Poster'. Every link is optional. */
 	talks: [
+		{ title: 'Feeling Time: Teaching Students to Feel Time When Assessing Uncontrolled Street Crossings', type: 'Talk',
+		  date: 'Dec 2026', event: 'SOMA/SWOMA 2026', location: 'New Orleans, LA', people: ['jonggi-hong', 'azizul-haque'],
+		  image: 'img/projects/crossingtime.jpg',
+		  links: {} },
 		{ title: 'ASPIRE: Accessible Slide Presentation via Intelligent Real-time Editing', type: 'Poster',
 		  date: 'Oct 2026', event: 'ASSETS 2026', location: 'Porto, Portugal', people: ['azizul-haque'],
 		  image: 'img/gallery/assets2026/01-thumb.jpg',
