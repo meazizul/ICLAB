@@ -20,9 +20,12 @@ A mirror of the same files is kept at https://github.com/meazizul/ICLAB (live at
 ├── index.html          ← THE ENTIRE SITE. 95% of edits happen in this one file.
 ├── people/<id>/        One profile page per team member, e.g. people/azizul-haque/ (made by tools/build-pages.py).
 ├── person.html         Template for those profile pages. Edit this, not the copies in people/.
-├── tools/build-pages.py   Makes the clean addresses: people/<id>/ profiles and the team/, publications/ ... folders (see 3.11).
+├── projects/<id>/      One page per research project, e.g. projects/aspire/ (made by tools/build-pages.py).
+├── project.html        Template for those project pages. Edit this, not the copies in projects/.
+├── js/projects.js      Builds the homepage Projects cards and the project pages. No need to edit.
+├── tools/build-pages.py   Makes the clean addresses: people/<id>/ profiles, projects/<id>/ pages and the team/, publications/ ... folders (see 3.11).
 ├── about/ team/ publications/ gallery/ ...   Tiny forwarding pages for the clean addresses. Made by the script; do not edit.
-├── js/lab-data.js      Profile extras: bios, projects, and talks (see 3.10).
+├── js/lab-data.js      Bios, projects, and talks (see 3.10 and 3.12).
 ├── js/person.js        Builds the profile pages from index.html + js/lab-data.js. No need to edit.
 ├── style.css           Template stylesheet. Do not edit. Override in css/custom.css instead.
 ├── css/custom.css      Our style overrides (hero, publication list, gallery, news, footer).
@@ -45,6 +48,7 @@ The page has these sections, in order. Each starts with an HTML comment you can 
 | Hero | `<!-- basic-slider start -->` | Lab name, tagline, animated background, optional video |
 | About us + Recent News | `<!-- about-us area start -->` | Lab description (left) and dated news items (right) |
 | Our Team + Alumni | `<!-- team area start -->` | Photo cards, four per row |
+| Projects | `<!-- projects area start -->` | Current projects as cards and past projects behind a button; built from `js/lab-data.js` (see 3.12) |
 | Publications | `<!-- basic-portfolio-area start -->` | Filter buttons, year menu, and one row per paper grouped by year |
 | Classes | `<a name="classes">` | Courses taught by Dr. Hong |
 | Videos | `<!-- videos area start -->` | Embedded YouTube talks |
@@ -297,7 +301,7 @@ So adding a paper, a video, or a news line on `index.html` updates every profile
 
   If a name is written differently in papers (a middle name, an old spelling), add it to `aliases`, for example `aliases: ['Nicholas Michael Russo']`.
 
-- **Projects.** Each project lists its paper ids (`pub-...` without `pub-`). Everyone who authored one of those papers gets the project on their profile. A project with no paper yet can name its members instead: `people: ['azizul-haque', 'jonggi-hong']` with `papers: []`. Copy an entry and change the title, years, one-line summary, papers, link, and a 640 × 400 px image in `img/projects/`.
+- **Projects** (see also 3.12). Each project lists its paper ids (`pub-...` without `pub-`). Everyone who authored one of those papers gets the project on their profile. A project with no paper yet can name its members instead: `people: ['azizul-haque', 'jonggi-hong']` with `papers: []`. Copy an entry and change the title, years, one-line summary, papers, link, and a 640 × 400 px image in `img/projects/`.
 
 - **Talks.** Newest first. `people` lists who presented, `type` is `Talk` or `Poster`, and `links` can have `paper`, `slides`, `video`, and `photos` (for example `gallery/dis2026/`).
 
@@ -324,18 +328,50 @@ Every part of the site has a short, shareable address instead of `index.html#...
 | `/publications/2026/` | The 2026 papers |
 | `/gallery/dis2026/` | Opens the DIS 2026 album |
 | `/people/azizul-haque/` | A person's profile (`/people/` itself goes to Our Team) |
+| `/projects/` | The Projects section |
+| `/projects/aspire/` | A project's page |
 
 Clicking the menu on the homepage scrolls to the section and shows its address without reloading; the browser's Back button works as expected. Old links such as `index.html#team` or `/#pubs` still work and switch to the new address.
 
 **How it works.** Each address is a small folder with an `index.html` made by `tools/build-pages.py`: the profile folders are full pages, and the section folders forward to the right place on the homepage, where `js/main.js` shows the clean address again. In `index.html`, link to sections as `team/`, `publications/2026/`, `gallery/<album>/` (never `#team` or `index.html#...`).
 
-**Run the script after** adding a team member, a new publication year, or a Gallery album (or editing `person.html`):
+**Run the script after** adding a team member, a project, a new publication year, or a Gallery album (or editing `person.html` or `project.html`):
 
 ```bash
 python3 tools/build-pages.py
 ```
 
 It prints every address it made. New papers, news, bios, projects and talks do not need it. Links clicked on the homepage work even before you run it; only opening a brand-new address directly (or reloading it) needs the folder.
+
+### 3.12 Projects (homepage section and project pages)
+
+The **Projects** section on the homepage shows the lab's current projects as cards (picture, years, one-line summary, and who works on it) and the past ones behind a **Past projects** button. Each card opens the project's own page, for example **/projects/aspire/**, in the style of the Makeability Lab project pages:
+
+| On a project page | Comes from |
+|---|---|
+| Title, years, summary, longer description, website buttons | The project's entry in `js/lab-data.js` |
+| Lab members (photo, role, link to their profile) | Authors of the project's papers who are on Our Team, plus anyone listed in `people` |
+| Collaborators | The other authors of those papers, plus anyone listed in `collaborators` |
+| Papers | The Publications rows named in `papers` |
+| Talks | Talks in `js/lab-data.js` whose paper link is one of the project's papers, or that say `project: '<id>'` |
+| Videos | Videos whose title links one of the project's papers |
+| News | Recent News lines that link one of the project's papers or its website |
+
+So a new paper, video, talk, or news line about a project shows up on its page by itself.
+
+**Add a project.** Copy an entry in the `projects` list in `js/lab-data.js` (newest first) and fill in:
+
+```js
+{ id: 'my-project', title: 'My Project', years: '2027 \u2013 Present', image: 'img/projects/my-project.jpg',
+  summary: 'One sentence for the card.',
+  about: 'Two or three sentences for the project page: the problem, what we built, and what came out of it.',
+  links: [{ label: 'Website', url: 'https://...' }],          // optional buttons
+  people: ['azizul-haque'],                                   // optional: members who are not paper authors yet
+  collaborators: ['Name, Affiliation'],                       // optional: partners outside the lab
+  papers: ['smith2027glasses'], link: 'https://doi.org/...' },
+```
+
+A project whose `years` end in **Present** is listed as current; otherwise it goes under Past projects. Make a 640 × 400 px card picture in `img/projects/`, then run `python3 tools/build-pages.py` to create its page at `/projects/my-project/`.
 
 ## 4. Image guidelines
 

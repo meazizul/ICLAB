@@ -402,7 +402,8 @@
 
 	/*----------------------------
 	Clean addresses. Every section has its own address instead of index.html#...:
-	  about/  news/  team/  publications/  publications/2026/  classes/  videos/  gallery/  gallery/dis2026/  apply/
+	  about/  news/  team/  projects/  publications/  publications/2026/  classes/  videos/  gallery/  gallery/dis2026/  apply/
+	(projects/<id>/ and people/<id>/ are real pages and are not handled here.)
 	Each is a tiny folder made by tools/build-pages.py that forwards here with a #hash. This code scrolls to
 	the place (opening the album for gallery/<album>/) and puts the clean address back in the address bar.
 	Clicking those links on this page scrolls without reloading. Old #team-style links still work.
@@ -410,7 +411,7 @@
 	(function () {
 		if (!$('#home-area').length) return;                              /* homepage only */
 		var ROOT = (document.baseURI || location.href).replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
-		var NAMES = { about: 'about', news: 'news', team: 'team', publications: 'pubs', classes: 'classes', videos: 'videos', gallery: 'gallery', apply: 'apply' };
+		var NAMES = { about: 'about', news: 'news', team: 'team', projects: 'projects', publications: 'pubs', classes: 'classes', videos: 'videos', gallery: 'gallery', apply: 'apply' };
 		var HASH_TO_PATH = {}; $.each(NAMES, function (path, name) { HASH_TO_PATH[name] = path; });
 
 		function fromPath(rest) {
@@ -449,7 +450,7 @@
 			var url = ROOT + route.path;
 			if (how === 'push' && location.href !== url) history.pushState({ icl: route.path }, '', url);
 			else if (how !== 'pop') history.replaceState({ icl: route.path }, '', url);
-			if ($('.mean-nav').is(':visible')) { $('.meanmenu-reveal').trigger('click'); }
+			if ($('.mean-nav > ul').is(':visible')) { $('.meanmenu-reveal').trigger('click'); }
 			return true;
 		}
 
@@ -487,7 +488,7 @@
 		if (!el.length) return;
 		e.preventDefault();
 		$('html, body').animate({ scrollTop: el.offset().top }, 600);
-		if ($('.mean-nav').is(':visible')) { $('.meanmenu-reveal').trigger('click'); }
+		if ($('.mean-nav > ul').is(':visible')) { $('.meanmenu-reveal').trigger('click'); }
 	});
 
 	/*----------------------------

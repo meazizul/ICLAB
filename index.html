@@ -29,7 +29,7 @@
 	<link rel="stylesheet" href="css/global.css">
 	<link rel="stylesheet" href="style.css">
 	<link rel="stylesheet" href="css/responsive.css">
-	<link rel="stylesheet" href="css/custom.css?v=24">
+	<link rel="stylesheet" href="css/custom.css?v=27">
 	<script src="js/vendor/modernizr-2.8.3.min.js"></script>
 </head>
 
@@ -53,6 +53,7 @@
 								<ul class="basic-menu clearfix">
 									<li><a href="about/">About us</a></li>
 									<li><a href="team/">Our Team</a></li>
+									<li><a href="projects/">Projects</a></li>
 									<li><a href="publications/">Publications</a></li>
 									<li><a href="classes/">Classes</a></li>
 									<li><a href="videos/">Videos</a></li>
@@ -66,6 +67,7 @@
 								<ul>
 									<li><a href="about/">About us</a></li>
 									<li><a href="team/">Our Team</a></li>
+									<li><a href="projects/">Projects</a></li>
 									<li><a href="publications/">Publications</a></li>
 									<li><a href="classes/">Classes</a></li>
 									<li><a href="videos/">Videos</a></li>
@@ -440,6 +442,24 @@
 		</div>
 	</div>
 	<!-- team area end -->
+
+	<!-- projects area start: the cards are built by js/projects.js from the projects list in js/lab-data.js -->
+	<a name="projects"></a>
+	<div class="basic-projects-area pt-90 pb-60">
+		<div class="container">
+			<div class="area-title text-center">
+				<h2>Projects</h2>
+				<p>What we are working on now. Click a project to see what it is about, who works on it, and the papers and talks behind it.</p>
+			</div>
+			<div class="project-grid" id="projects-current"></div>
+			<div class="projects-past">
+				<button type="button" class="projects-past-toggle" aria-expanded="false" aria-controls="projects-past" hidden>Past projects</button>
+				<div class="project-grid project-grid-past" id="projects-past" hidden></div>
+			</div>
+			<noscript><p class="text-center">Turn on JavaScript to see the lab's projects, or browse the <a href="publications/">publications</a>.</p></noscript>
+		</div>
+	</div>
+	<!-- projects area end -->
 
 	<!-- basic-portfolio-area start -->
 	<a name="pubs"></a>
@@ -1609,7 +1629,9 @@
 	<script src="js/jquery.magnific-popup.min.js" defer></script>
 	<script src="js/jquery.meanmenu.js" defer></script>
 	<script src="js/plugins.js?v=2" defer></script>
-	<script src="js/main.js?v=20" defer></script>
+	<script src="js/main.js?v=22" defer></script>
+	<script src="js/lab-data.js?v=6" defer></script>
+	<script src="js/projects.js?v=2" defer></script>
 	<script>
 		//Lazy load YouTube videos
 		function init() {

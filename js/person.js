@@ -208,7 +208,7 @@
 			h.push('<div class="person-grid person-grid-4">');
 			projects.forEach(function (pr) {
 				var n = (pr.papers || []).length;
-				h.push('<a class="person-card project-card" href="' + esc(pr.link || '#') + '" target="_blank" rel="noopener" title="' + esc(pr.summary || '') + '">' +
+				h.push('<a class="person-card project-card" href="projects/' + esc(pr.id) + '/" title="' + esc(pr.summary || '') + '">' +
 					'<span class="person-card-img"><img src="' + esc(pr.image) + '" alt="" loading="lazy" width="640" height="400"></span>' +
 					'<span class="person-card-title">' + esc(pr.title) + '</span>' +
 					'<span class="person-card-meta">' + esc(pr.years) + (n ? ' &middot; ' + n + ' paper' + (n > 1 ? 's' : '') : '') + '</span></a>');
@@ -243,6 +243,7 @@
 				if (L.slides) btns.push('<a class="pub-btn" href="' + esc(L.slides) + '" target="_blank" rel="noopener"><i class="ion-easel" aria-hidden="true"></i> Slides</a>');
 				if (L.video) btns.push('<a class="pub-btn" href="' + esc(L.video) + '" target="_blank" rel="noopener"><i class="ion-social-youtube" aria-hidden="true"></i> Video</a>');
 				if (L.photos) btns.push('<a class="pub-btn" href="' + esc(L.photos) + '"><i class="ion-images" aria-hidden="true"></i> Photos</a>');
+				if (L.website) btns.push('<a class="pub-btn" href="' + esc(L.website) + '" target="_blank" rel="noopener"><i class="ion-ios-world-outline" aria-hidden="true"></i> Website</a>');
 				var presenters = (t.people || []).map(function (pid) { return pid === id ? p.plain : pid.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); });
 				h.push('<div class="person-card talk-card"><span class="person-card-img">' +
 					(t.image ? '<img src="' + esc(t.image) + '" alt="" loading="lazy">' : '') + '<span class="talk-type">' + esc(t.type || 'Talk') + '</span></span>' +
