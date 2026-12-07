@@ -38,6 +38,7 @@ A mirror of the same files is kept at https://github.com/meazizul/ICLAB (live at
 ├── img/gallery/        One folder per album: cover.jpg (900×562), photos 01.jpg, 02.jpg, … and thumbnails 01-thumb.jpg, …
 ├── img/logo/           Lab logo: icl-mark.png (icon), icl-logo-dark.png, icl-logo-white.png
 ├── img/favicon.png     Browser tab icon (plus favicon-32.png, apple-touch-icon.png, og-image.png for link previews)
+├── sitemap.xml, robots.txt   Tell Google and Bing which pages to index. Made by tools/build-pages.py; do not edit.
 └── .nojekyll           Tells GitHub Pages to publish the files exactly as they are. Keep it.
 ```
 
