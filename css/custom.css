@@ -641,3 +641,12 @@ a.person-card:hover .person-card-title { color: #B30C38; }
 .js .alumni-more:not(.is-open) { display: none; }
 .no-js .alumni-more-wrap { display: none; }
 .alumni-more-wrap { text-align: center; margin: 4px 0 24px; }
+
+/* Profile and project pages: keep the footer at the bottom of the window when the page is short
+   (new members with no papers yet), instead of floating mid-screen with white space under it */
+body.page-person { display: flex; flex-direction: column; min-height: 100vh; }
+body.page-person > main { flex: 1 0 auto; }
+body.page-person > .site-footer { flex-shrink: 0; }
+/* No "Recent News" column: drop the empty right column and centre the photo + text block */
+.person-head.no-news { max-width: 860px; margin-left: auto; margin-right: auto; align-items: center; }
+@media only screen and (min-width: 992px) { .person-head.no-news { grid-template-columns: 200px minmax(0, 1fr); } }

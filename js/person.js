@@ -153,7 +153,7 @@
 		}
 
 		var h = [];
-		h.push('<div class="container"><div class="person-head">');
+		h.push('<div class="container"><div class="person-head' + (news.length ? '' : ' no-news') + '">');
 		h.push('<div class="person-photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.plain) + '" width="220" height="220"></div>');
 		h.push('<div class="person-main">');
 		h.push('<h1 class="person-name">' + esc(p.name) + '</h1>');
