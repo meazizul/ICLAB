@@ -722,3 +722,19 @@
 	setTimeout(cycle, animSecs * 1000);
 
 })(jQuery);
+
+/* Alumni: the first row is always shown; everyone in #alumni-more stays folded until "See all alumni" is pressed */
+(function ($) {
+	var $more = $('#alumni-more'), $btn = $('.alumni-toggle');
+	if (!$more.length || !$btn.length) return;
+	var n = $more.find('.team-item').length;
+	if (!n) { $btn.parent().remove(); return; }
+	var closedLabel = 'See all alumni (' + n + ' more) <i class="ion-chevron-down" aria-hidden="true"></i>';
+	var openLabel = 'Show fewer alumni <i class="ion-chevron-up" aria-hidden="true"></i>';
+	$btn.html(closedLabel).on('click', function () {
+		var open = !$more.hasClass('is-open');
+		$more.toggleClass('is-open', open);
+		$btn.attr('aria-expanded', open ? 'true' : 'false').html(open ? openLabel : closedLabel);
+		if (!open && this.scrollIntoView) { this.scrollIntoView({ block: 'center' }); }   /* folding moves the button up; follow it */
+	});
+})(jQuery);

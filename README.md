@@ -146,9 +146,11 @@ Delete any social `<a>` link lines you do not need. Available icons: `ion-link` 
 
 If a row already has four people, start a new `<div class="row">` ... `</div>` after it.
 
-**No photo yet?** Use the grey placeholder: copy `img/team/dawei-xu.jpg` (a silhouette) to the new file name. Replace it when a photo arrives.
+**No photo yet?** Use the grey placeholder: copy `img/team/placeholder.jpg` (a silhouette) to the new file name. Replace it when a photo arrives.
 
 **Someone graduates:** cut their whole `col-sm-6 col-md-3` block, paste it into the rows under `<h2>Alumni</h2>`, and change the role to something like `M.S. Computer Science, 2026`.
+
+**Alumni list is folded:** only the first alumni row (four cards) shows; everyone inside `<div class="alumni-more" id="alumni-more">` stays hidden until the visitor presses **See all alumni**, which counts them by itself. Keep alumni who have photos in that first row, and put new graduates there, moving the fourth card down into `alumni-more`. Rows inside `alumni-more` still hold four cards each.
 
 ### 3.3 Add a publication
 
